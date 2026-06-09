@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お買い物メモ | パートナーと自動同期するシンプルリスト</title>
+    <meta name="description" content="パッと開いてすぐ使える、無駄のないシンプルな買い物メモ。1回URLを送るだけで、パートナーとリアルタイムで自動同期。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- ヘッダー -->
+        <header class="app-header">
+            <div class="header-logo">
+                <h1>お買い物メモ</h1>
+            </div>
+            
+            <!-- 同期ステータスと更新ボタン -->
+            <div class="sync-status-container">
+                <span class="sync-indicator offline" id="sync-indicator" title="接続ステータス"></span>
+                <span class="sync-text" id="sync-text">オフライン</span>
+                <button type="button" class="btn-icon" id="btn-sync" title="最新の状態に更新する">
+                    <svg id="sync-icon-svg" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- 入力エリア -->
+        <section class="input-section" aria-label="新しいメモを追加">
+            <form id="memo-form" class="memo-form">
+                <input type="text" id="item-name" placeholder="買うものを入力 (例: 牛乳)" required autocomplete="off" aria-label="品名を入力">
+                <button type="submit" class="btn-submit" id="btn-add">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+                    <span>追加</span>
+                </button>
+            </form>
+        </section>
+
+        <!-- フィルターと一括削除 -->
+        <section class="controls-section" aria-label="リストの操作">
+            <div class="filter-tabs">
+                <button class="filter-tab active" data-filter="all">すべて</button>
+                <button class="filter-tab" data-filter="pending">未購入</button>
+                <button class="filter-tab" data-filter="purchased">購入済</button>
+            </div>
+            <button class="btn-clear-all" id="btn-clear-completed" title="購入済みのアイテムを削除します">
+                購入済を消去
+            </button>
+        </section>
+
+        <!-- メモリスト -->
+        <main class="list-section">
+            <!-- 空っぽ表示 -->
+            <div class="empty-state" id="empty-state">
+                <p class="empty-title">買い物メモは空っぽです</p>
+                <p class="empty-desc">上のフォームから追加するか、下の「よく買うもの」をタップしてみましょう！</p>
+            </div>
+
+            <!-- リスト本体 -->
+            <ul class="memo-list" id="memo-list">
+                <!-- JSで動的に挿入されます -->
+            </ul>
+        </main>
+
+        <!-- よく買うもの (クイック追加) -->
+        <section class="quick-add-section" aria-label="よく買うものを追加">
+            <h2>よく買うもの</h2>
+            <div class="quick-add-chips" id="quick-add-chips">
+                <!-- JSで動的にチップが生成されます -->
+            </div>
+        </section>
+
+        <!-- 同期共有アクション -->
+        <section class="share-section" aria-label="同期設定">
+            <button type="button" class="btn-share" id="btn-share-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+                    <polyline points="16 6 12 2 8 6"></polyline>
+                    <line x1="12" y1="2" x2="12" y2="15"></line>
+                </svg>
+                <span>パートナーと同期する (URLをコピー)</span>
+            </button>
+            <p class="share-hint">コピーしたURLをパートナーに送って開いてもらうと、このリストが自動で同期されます。</p>
+        </section>
+
+        <!-- フッター -->
+        <footer class="app-footer">
+            <p>&copy; お買い物メモ</p>
+        </footer>
+    </div>
+
+    <!-- コピー完了通知用ポップアップ -->
+    <div class="toast" id="toast">コピーしました！</div>
+
+    <script src="app.js"></script>
+</body>
+</html>

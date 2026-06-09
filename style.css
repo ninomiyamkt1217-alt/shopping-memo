@@ -1,0 +1,565 @@
+/* ==========================================================================
+   DESIGN SYSTEM (Nordic Modern & Dull Colors)
+   ========================================================================== */
+:root {
+    /* Muted Color Palette (北欧くすみカラー) */
+    --color-bg: #f5f3ee;           /* リネンベージュ（背景色） */
+    --color-card-bg: #ffffff;      /* カード背景（白色） */
+    --color-text-main: #3a3d40;    /* チャコールグレー（メイン文字色） */
+    --color-text-muted: #8c8f94;   /* アッシュグレー（サブ文字色） */
+    --color-border: #e3dfd7;       /* リネン境界線（薄茶） */
+    
+    /* ブランドカラー */
+    --color-theme: #6a8294;        /* メインテーマ：アッシュブルー */
+    --color-theme-light: #eef2f5;  /* アッシュブルー超淡色 */
+    --color-theme-dark: #4b5e6c;   /* アッシュブルー濃色 */
+    
+    /* ステータスカラー（すべて優しめのくすみトーン） */
+    --color-success: #829486;      /* 完了グリーン：セージグリーン */
+    --color-warning: #d9ab7e;      /* 注意・オフライン：ダスティアプリコット */
+    --color-danger: #c48282;       /* 削除・エラー：オールドローズ */
+    --color-chip-bg: #eae7df;      /* チップ背景：ウォームグレー */
+    --color-chip-hover: #dedad0;   /* チップホバー時 */
+
+    /* Typography */
+    --font-main: 'Noto Sans JP', 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+
+    /* Shadows & Roundness */
+    --shadow-soft: 0 6px 18px rgba(106, 130, 148, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    /* Transition speed */
+    --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-main);
+    font-family: var(--font-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 24px 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   LAYOUT
+   ========================================================================== */
+.app-container {
+    background-color: var(--color-card-bg);
+    width: 100%;
+    max-width: 480px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    padding: 28px 24px;
+    margin: 10px auto;
+    border: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 0;
+    }
+    .app-container {
+        margin: 0;
+        border-radius: 0;
+        min-height: 100vh;
+        box-shadow: none;
+        border: none;
+        padding: 24px 16px;
+    }
+}
+
+/* ==========================================================================
+   HEADER SECTION
+   ========================================================================== */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.header-logo h1 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: var(--color-text-main);
+}
+
+/* 同期ステータス表示 */
+.sync-status-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--color-bg);
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    border: 1px solid var(--color-border);
+}
+
+.sync-indicator {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+    transition: background-color var(--transition);
+}
+
+/* オンライン・同期中 */
+.sync-indicator.online {
+    background-color: var(--color-success);
+    box-shadow: 0 0 8px rgba(130, 148, 134, 0.6);
+    animation: pulse 2s infinite;
+}
+
+/* オフライン・初期状態 */
+.sync-indicator.offline {
+    background-color: var(--color-warning);
+}
+
+/* エラー状態 */
+.sync-indicator.error {
+    background-color: var(--color-danger);
+}
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(130, 148, 134, 0.4); }
+    70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(130, 148, 134, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(130, 148, 134, 0); }
+}
+
+.btn-icon {
+    background: transparent;
+    border: none;
+    color: var(--color-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px;
+    border-radius: 4px;
+    transition: all var(--transition);
+}
+
+.btn-icon:hover {
+    color: var(--color-theme);
+}
+
+/* 同期中のくるくる回転アニメーション */
+.syncing-rotate {
+    animation: rotate 1s linear infinite;
+    color: var(--color-theme);
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ==========================================================================
+   INPUT FORM (SIMPLE)
+   ========================================================================== */
+.input-section {
+    margin-bottom: 24px;
+}
+
+.memo-form {
+    display: flex;
+    gap: 8px;
+}
+
+.memo-form input[type="text"] {
+    flex-grow: 1;
+    padding: 12px 16px;
+    font-size: 0.95rem;
+    font-family: var(--font-main);
+    color: var(--color-text-main);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition: all var(--transition);
+}
+
+.memo-form input[type="text"]:focus {
+    border-color: var(--color-theme);
+    background-color: var(--color-card-bg);
+    box-shadow: 0 0 0 3px rgba(106, 130, 148, 0.1);
+}
+
+.btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 18px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #ffffff;
+    background-color: var(--color-theme);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-submit:hover {
+    background-color: var(--color-theme-dark);
+}
+
+.btn-submit:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   CONTROLS (FILTER / CLEAR)
+   ========================================================================== */
+.controls-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.filter-tabs {
+    display: flex;
+    background-color: var(--color-bg);
+    padding: 3px;
+    border-radius: 20px;
+    border: 1px solid var(--color-border);
+}
+
+.filter-tab {
+    background: none;
+    border: none;
+    padding: 5px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-text-muted);
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.filter-tab:hover {
+    color: var(--color-text-main);
+}
+
+.filter-tab.active {
+    background-color: var(--color-card-bg);
+    color: var(--color-text-main);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.btn-clear-all {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+    transition: color var(--transition);
+}
+
+.btn-clear-all:hover {
+    color: var(--color-danger);
+}
+
+/* ==========================================================================
+   MEMO LIST & ITEMS
+   ========================================================================== */
+.list-section {
+    min-height: 120px;
+    margin-bottom: 28px;
+}
+
+.memo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.memo-item {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    transition: all var(--transition);
+    animation: fadeIn 0.2s ease forwards;
+}
+
+.memo-item:hover {
+    border-color: var(--color-theme);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.memo-item.removing {
+    animation: fadeOut 0.2s ease forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        transform: scale(0.95) translateY(-4px);
+        height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+        margin-bottom: -8px;
+        border: none;
+    }
+}
+
+/* チェックボックス */
+.checkbox-wrapper {
+    display: flex;
+    align-items: center;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+.checkbox-custom {
+    width: 20px;
+    height: 20px;
+    border: 1.5px solid var(--color-text-muted);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+}
+
+.checkbox-custom svg {
+    width: 11px;
+    height: 11px;
+    stroke: #ffffff;
+    stroke-width: 3.5;
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all var(--transition);
+}
+
+.item-text {
+    flex-grow: 1;
+    font-size: 0.95rem;
+    color: var(--color-text-main);
+    transition: all var(--transition);
+    word-break: break-all;
+}
+
+.btn-delete {
+    background: none;
+    border: none;
+    color: var(--color-text-muted);
+    padding: 6px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition);
+    opacity: 0.6;
+}
+
+.btn-delete:hover {
+    color: var(--color-danger);
+    background-color: var(--color-theme-light);
+    opacity: 1;
+}
+
+/* 完了状態 */
+.memo-item.completed {
+    background-color: var(--color-bg);
+    border-color: transparent;
+}
+
+.memo-item.completed .checkbox-custom {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.memo-item.completed .checkbox-custom svg {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.memo-item.completed .item-text {
+    color: var(--color-text-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--color-text-muted);
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   QUICK ADD SECTION (よく買うもの)
+   ========================================================================== */
+.quick-add-section {
+    border-top: 1px solid var(--color-border);
+    padding-top: 20px;
+    margin-bottom: 28px;
+}
+
+.quick-add-section h2 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+.quick-add-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chip {
+    background-color: var(--color-chip-bg);
+    color: var(--color-text-main);
+    border: none;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.chip:hover {
+    background-color: var(--color-chip-hover);
+    transform: translateY(-1px);
+}
+
+.chip:active {
+    transform: translateY(0);
+}
+
+/* ==========================================================================
+   SHARE SECTION
+   ========================================================================== */
+.share-section {
+    background-color: var(--color-theme-light);
+    border: 1px dashed var(--color-theme);
+    border-radius: var(--radius-md);
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 12px;
+}
+
+.btn-share {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-theme-dark);
+    background-color: #ffffff;
+    border: 1px solid var(--color-theme);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: all var(--transition);
+}
+
+.btn-share:hover {
+    background-color: var(--color-theme);
+    color: #ffffff;
+}
+
+.btn-share:active {
+    transform: scale(0.99);
+}
+
+.share-hint {
+    font-size: 0.7rem;
+    color: var(--color-text-muted);
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+/* ==========================================================================
+   EMPTY STATE & FOOTER & TOAST
+   ========================================================================== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 12px;
+    color: var(--color-text-muted);
+}
+
+.empty-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.empty-desc {
+    font-size: 0.75rem;
+    line-height: 1.4;
+}
+
+.app-footer {
+    text-align: center;
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    margin-top: 20px;
+}
+
+/* トースト通知 (コピー完了時のプチ表示) */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(40px);
+    background-color: var(--color-text-main);
+    color: #ffffff;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    border-radius: 30px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
